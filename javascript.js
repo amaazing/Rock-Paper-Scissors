@@ -12,8 +12,18 @@ function getComputerChoice(){
 }
 
 function getHumanChoice(){
-    let humanChoice = prompt("Please enter your choice: ");
-    return humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1).toLowerCase();
+    const rock = document.querySelector("#rock");
+    const paper = document.querySelector("#paper");
+    const scissors = document.querySelector("#scissors");
+    rock.addEventListener("click", () => {
+        playGame("Rock");
+    })
+    paper.addEventListener("click", () => {
+        playGame("Paper");
+    })
+    scissors.addEventListener("click", () => {
+        playGame("Scissors");
+    })
 }
 
 function playRound(humanChoice, computerChoice, humanScore, computerScore){
@@ -37,17 +47,21 @@ function playRound(humanChoice, computerChoice, humanScore, computerScore){
     return { humanScore, computerScore };
 }
 
-function playGame(){
-    for (let round = 1; round <= 5; round++) {
-        let humanSelection = getHumanChoice();
-        let computerSelection = getComputerChoice();
-        console.log("Round " + round);
-        const result = playRound(humanSelection, computerSelection, humanScore, computerScore);
-        humanScore = result.humanScore;
-        computerScore = result.computerScore;
-    }
+function playGame(humanSelection){
+    const computerSelection = getComputerChoice();
+    const result = playRound(humanSelection, computerSelection, humanScore, computerScore);
+    humanScore = result.humanScore;
+    computerScore = result.computerScore;
+    updateScore(humanScore, computerScore, container);
+}
+
+function updateScore(humanScore, computerScore, container){
+    container.textContent = "Player Score: " + humanScore + " " + "Computer Score: " + computerScore;
 }
 
 let humanScore = 0;
 let computerScore = 0;
-playGame();
+getHumanChoice();
+const container = document.querySelector("#score");
+container.textContent = "Player Score: " + humanScore + " " + "Computer Score: " + computerScore;
+
